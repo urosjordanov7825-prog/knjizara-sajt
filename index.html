@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knjižara Vukovo Slovo | Premium Copy & Books</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- GSAP for buttery smooth animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="bg-cream text-navy overflow-x-hidden">
+
+    <!-- Sticky Navigation -->
+    <nav id="main-nav" class="fixed top-0 w-full z-50 transition-all duration-500 py-6">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="logo font-serif text-2xl font-bold tracking-tighter flex items-center gap-2">
+                <span class="text-gold">VUKOVO</span>SLOVO
+            </div>
+            
+            <div class="hidden md:flex gap-8 font-sans text-xs font-semibold uppercase tracking-widest items-center">
+                <a href="#services" class="hover:text-gold transition-colors" data-i18n="nav-services">Usluge</a>
+                <a href="#about" class="hover:text-gold transition-colors" data-i18n="nav-about">O nama</a>
+                <a href="#contact" class="hover:text-gold transition-colors" data-i18n="nav-contact">Kontakt</a>
+                
+                <!-- Language Toggle -->
+                <div class="flex items-center gap-2 border-l border-navy/10 pl-8 ml-2">
+                    <button id="lang-sr" class="lang-btn active hover:text-gold transition-colors">SR</button>
+                    <span class="opacity-20">|</span>
+                    <button id="lang-en" class="lang-btn hover:text-gold transition-colors">EN</button>
+                </div>
+
+                <a href="https://wa.me/3810000000" class="bg-navy text-white px-6 py-3 rounded-full hover:bg-gold hover:text-navy transition-all transform hover:scale-105 shadow-xl flex items-center gap-2">
+                    <i data-lucide="printer" class="w-4 h-4"></i> <span data-i18n="nav-cta">Odštampaj odmah</span>
+                </a>
+            </div>
+
+            <button class="md:hidden text-navy p-2" id="mobile-menu-toggle">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="assets/knjige.jpeg" 
+                 alt="Luxury Books" class="w-full h-full object-cover brightness-[0.4] scale-105" id="hero-img">
+            <div class="absolute inset-0 bg-gradient-to-b from-navy/40 via-transparent to-cream/80"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-6" id="hero-content">
+            <h1 class="font-serif text-5xl md:text-8xl text-white mb-6 leading-tight" data-i18n="hero-title">
+                Brzina. Ljubaznost.<br><span class="text-gold">Sve na jednom mestu.</span>
+            </h1>
+            <p class="font-sans text-lg md:text-2xl text-white/90 mb-10 max-w-2xl mx-auto font-light" data-i18n="hero-sub">
+                Najbrža kopirnica i najopremljenija knjižara u gradu. Vaš kutak za pismenost i efikasnost.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#services" class="bg-gold text-navy px-10 py-4 rounded-full font-bold text-lg hover:bg-white transition-all shadow-2xl hover:-translate-y-1" data-i18n="hero-cta-1">
+                    Pogledaj ponudu
+                </a>
+                <a href="#contact" class="backdrop-blur-md bg-white/10 border border-white/30 text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-navy transition-all hover:-translate-y-1" data-i18n="hero-cta-2">
+                    Pronađi nas
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-white animate-bounce opacity-50">
+            <i data-lucide="chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Stats / Trust Bar -->
+    <section class="py-16 bg-navy text-cream relative z-20 overflow-hidden">
+        <div class="container mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center relative z-10">
+            <div class="stat-item">
+                <div class="text-gold text-4xl font-serif mb-2" data-stat-val="10">2min</div>
+                <p class="text-xs uppercase tracking-widest text-white opacity-80" data-i18n="stat-1">Prosek štampe</p>
+            </div>
+            <div class="stat-item">
+                <div class="text-gold text-4xl font-serif mb-2">5.0 ★</div>
+                <p class="text-xs uppercase tracking-widest text-white opacity-80" data-i18n="stat-2">Ocena korisnika</p>
+            </div>
+            <div class="stat-item">
+                <div class="text-gold text-4xl font-serif mb-2">15k+</div>
+                <p class="text-xs uppercase tracking-widest text-white opacity-80" data-i18n="stat-3">Zadovoljnih klijenata</p>
+            </div>
+            <div class="stat-item">
+                <div class="text-gold text-4xl font-serif mb-2">100%</div>
+                <p class="text-xs uppercase tracking-widest text-white opacity-80" data-i18n="stat-4">Ljubazno osoblje</p>
+            </div>
+        </div>
+        <div class="absolute inset-0 opacity-5 pointer-events-none flex items-center justify-center font-serif text-[20vw] whitespace-nowrap">
+            QUALITY • SPEED • TRUST
+        </div>
+    </section>
+
+    <!-- Testimonials Section (Social Proof) -->
+    <section class="py-24 bg-cream/50">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass-card p-8 rounded-3xl reveal-up">
+                    <div class="flex gap-1 text-gold mb-4"><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i></div>
+                    <p class="italic mb-6 text-navy/80" data-i18n="review-1">"Najbrža kopirnica u gradu. Momci su vredni, ljubazni i uvek nađu rešenje za hitne slučajeve."</p>
+                    <div class="font-bold">- Marko J.</div>
+                </div>
+                <div class="glass-card p-8 rounded-3xl reveal-up" style="transition-delay: 100ms">
+                    <div class="flex gap-1 text-gold mb-4"><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i></div>
+                    <p class="italic mb-6 text-navy/80" data-i18n="review-2">"Sve za školu na jednom mestu. Veoma prijatna atmosfera i prelep enterijer."</p>
+                    <div class="font-bold">- Ana K.</div>
+                </div>
+                <div class="glass-card p-8 rounded-3xl reveal-up" style="transition-delay: 200ms">
+                    <div class="flex gap-1 text-gold mb-4"><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i></div>
+                    <p class="italic mb-6 text-navy/80" data-i18n="review-3">"Profesionalizam na nivou. Odštampali su mi portfolio savršeno. Svaka preporuka!"</p>
+                    <div class="font-bold">- Petar N.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-white relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20 reveal-up">
+                <h2 class="font-serif text-4xl md:text-6xl mb-4" data-i18n="services-title">Vrhunske Usluge</h2>
+                <div class="w-24 h-1 bg-gold mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Service 1 -->
+                <div class="group relative overflow-hidden rounded-3xl bg-cream p-10 reveal-up hover:shadow-2xl transition-all duration-500">
+                    <div class="relative z-10">
+                        <div class="bg-navy/5 w-14 h-14 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-gold transition-colors duration-500">
+                            <i data-lucide="copy" class="text-navy group-hover:text-white transition-colors"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl mb-4" data-i18n="service-1-h">Štampa i Kopiranje</h3>
+                        <p class="text-navy/60 mb-8 font-medium" data-i18n="service-1-p">Crno-bela i kolor štampa vrhunskog kvaliteta. Vaši dokumenti spremni u trenu.</p>
+                        <img src="assets/stampac.jpeg" class="rounded-2xl h-56 w-full object-cover grayscale hover:grayscale-0 transition-all duration-700" alt="Printing">
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="group relative overflow-hidden rounded-3xl bg-cream p-10 reveal-up hover:shadow-2xl transition-all duration-500" style="transition-delay: 150ms">
+                    <div class="relative z-10">
+                        <div class="bg-navy/5 w-14 h-14 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-gold transition-colors duration-500">
+                            <i data-lucide="book-open" class="text-navy group-hover:text-white transition-colors"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl mb-4" data-i18n="service-2-h">Školski Pribor</h3>
+                        <p class="text-navy/60 mb-8 font-medium" data-i18n="service-2-p">Sve što je potrebno za uspeh — od ranca do najfinijeg nalivpera i svezaka.</p>
+                        <img src="assets/pribor.jpeg" class="rounded-2xl h-56 w-full object-cover grayscale hover:grayscale-0 transition-all duration-700" alt="Supplies">
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="group relative overflow-hidden rounded-3xl bg-cream p-10 reveal-up hover:shadow-2xl transition-all duration-500" style="transition-delay: 300ms">
+                    <div class="relative z-10">
+                        <div class="bg-navy/5 w-14 h-14 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-gold transition-colors duration-500">
+                            <i data-lucide="briefcase" class="text-navy group-hover:text-white transition-colors"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl mb-4" data-i18n="service-3-h">Kancelarijski Materijal</h3>
+                        <p class="text-navy/60 mb-8 font-medium" data-i18n="service-3-p">Opremite svoju kancelariju obrascima, papirima i profesionalnim materijalom.</p>
+                        <img src="assets/radnja.jpeg" class="rounded-2xl h-56 w-full object-cover grayscale hover:grayscale-0 transition-all duration-700" alt="Office">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Speed Promise -->
+    <section class="py-24 bg-navy text-white relative overflow-hidden">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gold/30 text-gold mb-8 uppercase tracking-widest text-xs font-bold" data-i18n="speed-badge">
+                    <i data-lucide="zap" class="w-4 h-4 fill-current"></i> Obećanje brzine
+                </div>
+                <h2 class="font-serif text-4xl md:text-6xl mb-8 italic" data-i18n="speed-title">"Vaše vreme je dragoceno. Naša efikasnost je prioritet."</h2>
+                <p class="text-xl text-white/70 mb-12 max-w-2xl mx-auto leading-relaxed font-light" data-i18n="speed-text">
+                    Nema više čekanja u redovima. Naša najsavremenija oprema i stručan tim garantuju vrhunski kvalitet u rekordnom roku.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                    <a href="https://wa.me/3810000000" class="group bg-gold text-navy px-12 py-5 rounded-full font-bold text-lg hover:bg-white transition-all flex items-center justify-center gap-3 shadow-2xl">
+                        <i data-lucide="message-circle" class="group-hover:scale-110 transition-transform"></i>
+                        <span data-i18n="speed-cta">Pošalji fajl za štampu</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Decorative abstract background -->
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-gold/5 blur-[120px] rounded-full translate-x-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-1/3 h-full bg-white/5 blur-[120px] rounded-full -translate-x-1/2"></div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 bg-cream">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-20">
+            <div class="md:w-1/2 reveal-left">
+                <h2 class="font-serif text-4xl md:text-6xl mb-8 text-navy" data-i18n="about-title">Više od knjižare.</h2>
+                <p class="text-xl mb-8 leading-relaxed text-navy/70" data-i18n="about-text-1">
+                    Osnovana sa vizijom da oživi duh pismenosti, knjižara „Vukovo Slovo“ je decenijama mesto susreta generacija. Spojili smo tradiciju sa najsavremenijom tehnologijom štampe.
+                </p>
+                <div class="p-8 border-l-4 border-gold bg-navy/5 mb-10">
+                    <p class="text-xl italic font-serif text-navy" data-i18n="about-quote">
+                        "Naš tim čine mladi i vredni ljudi koji vas uvek dočekuju sa osmehom i rešenjem."
+                    </p>
+                </div>
+                <div class="flex items-center gap-4 group cursor-default">
+                    <div class="w-12 h-1 bg-gold group-hover:w-20 transition-all duration-500"></div>
+                    <span class="font-bold uppercase tracking-[0.2em] text-sm text-navy/40" data-i18n="about-tag">Tradicija i Kvalitet</span>
+                </div>
+            </div>
+            <div class="md:w-1/2 reveal-right relative">
+                <div class="absolute -top-6 -left-6 w-full h-full border-2 border-gold/30 rounded-3xl z-0"></div>
+                <div class="relative z-10 overflow-hidden rounded-3xl shadow-[0_50px_100px_-20px_rgba(0,31,63,0.3)]">
+                    <img src="assets/radnja.jpeg" alt="About Us" class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-1000">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Location -->
+    <section id="contact" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-20">
+                <div class="reveal-up">
+                    <h2 class="font-serif text-4xl md:text-5xl mb-12" data-i18n="contact-title">Dođite danas.</h2>
+                    <div class="space-y-10">
+                        <div class="flex items-start gap-6 group">
+                            <div class="bg-navy/5 p-4 rounded-2xl group-hover:bg-gold transition-colors duration-300">
+                                <i data-lucide="map-pin" class="text-navy group-hover:text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1" data-i18n="contact-loc">Lokacija</h4>
+                                <p class="text-navy/60">Bulevar Kralja Aleksandra, Beograd</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-6 group">
+                            <div class="bg-navy/5 p-4 rounded-2xl group-hover:bg-gold transition-colors duration-300">
+                                <i data-lucide="clock" class="text-navy group-hover:text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1" data-i18n="contact-hours">Radno Vreme</h4>
+                                <p class="text-navy/60" data-i18n="contact-times">Pon - Pet: 08:00 – 20:00<br>Subota: 09:00 – 16:00</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-6 group">
+                            <div class="bg-navy/5 p-4 rounded-2xl group-hover:bg-gold transition-colors duration-300">
+                                <i data-lucide="phone" class="text-navy group-hover:text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1" data-i18n="contact-tel">Telefon</h4>
+                                <p class="text-navy/60">+381 11 123 4567</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal-up" style="transition-delay: 200ms">
+                    <div class="h-full min-h-[400px] rounded-3xl overflow-hidden shadow-2xl relative grayscale contrast-125 brightness-90 hover:grayscale-0 transition-all duration-1000">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2830.4131!2d20.4572!3d44.8125!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDTCsDQ4JzQ1LjAiTiAyMMKwMjcnMjUuOSJF!5e0!3m2!1sen!2srs!4v1614521234567!5m2!1sen!2srs" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy text-white py-20 border-t border-white/5 relative overflow-hidden">
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="font-serif text-4xl font-bold mb-6 tracking-tighter">
+                <span class="text-gold">VUKOVO</span>SLOVO
+            </div>
+            <p class="text-white/40 italic mb-12 text-lg" data-i18n="footer-slogan">"Gde reči postaju priče, a potrebe rešenja."</p>
+            
+            <div class="flex justify-center gap-10 mb-16">
+                <a href="#" class="hover:text-gold transition-all hover:scale-125"><i data-lucide="instagram"></i></a>
+                <a href="#" class="hover:text-gold transition-all hover:scale-125"><i data-lucide="facebook"></i></a>
+                <a href="#" class="hover:text-gold transition-all hover:scale-125"><i data-lucide="linkedin"></i></a>
+            </div>
+            
+            <div class="text-[10px] text-white/20 uppercase tracking-[0.5em]">
+                &copy; 2026 Vukovo Slovo. All rights reserved. Designed for Excellence.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Conversion & Interaction Elements -->
+    
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/3810000000" class="fixed bottom-10 right-10 bg-[#25D366] text-white p-4 rounded-full shadow-[0_20px_50px_rgba(37,211,102,0.4)] hover:scale-110 active:scale-95 transition-all z-50 flex items-center gap-3 group">
+        <span class="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-500 whitespace-nowrap font-bold px-0 group-hover:px-4" data-i18n="float-wa">Kontaktirajte nas</span>
+        <i data-lucide="message-circle" class="w-8 h-8"></i>
+    </a>
+
+    <!-- Sticky Bottom CTA (Mobile Only) -->
+    <div class="md:hidden fixed bottom-0 left-0 w-full p-4 bg-white/80 backdrop-blur-md border-t border-navy/5 z-40">
+        <a href="https://wa.me/3810000000" class="w-full bg-navy text-white py-4 rounded-xl font-bold text-center block shadow-lg" data-i18n="mobile-cta">
+            Odštampaj Odmah
+        </a>
+    </div>
+
+<script src="main.js" defer></script>
+</body>
+</html>

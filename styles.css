@@ -1,0 +1,102 @@
+:root {
+    --navy: #001F3F;
+    --gold: #D4AF37;
+    --cream: #FDF5E6;
+    --white: #FFFFFF;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    scroll-behavior: smooth;
+    background-color: var(--cream);
+    color: var(--navy);
+}
+
+h1, h2, h3, h4, .font-serif {
+    font-family: 'Lora', serif;
+}
+
+.text-navy { color: var(--navy); }
+.bg-navy { background-color: var(--navy); }
+.text-gold { color: var(--gold); }
+.bg-gold { background-color: var(--gold); }
+.bg-cream { background-color: var(--cream); }
+
+/* Glassmorphism Refined */
+.glass-card {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 10px 40px -10px rgba(0, 31, 63, 0.08);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.glass-card:hover {
+    background: rgba(255, 255, 255, 0.7);
+    transform: translateY(-8px);
+    box-shadow: 0 30px 60px -15px rgba(0, 31, 63, 0.15);
+}
+
+/* Nav Styles */
+nav.scrolled {
+    background: rgba(253, 245, 230, 0.85); /* Cream bg */
+    backdrop-filter: blur(15px);
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    box-shadow: 0 10px 30px rgba(0, 31, 63, 0.05);
+}
+
+/* Language Toggle Buttons */
+.lang-btn {
+    opacity: 0.4;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.lang-btn.active {
+    opacity: 1;
+    color: var(--gold);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: var(--cream);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--navy);
+    border: 3px solid var(--cream);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold);
+}
+
+/* Text Selection */
+::selection {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+/* Responsive Fixes */
+@media (max-width: 768px) {
+    h1 { font-size: 2.75rem !important; }
+    section { padding-top: 4rem; padding-bottom: 4rem; }
+    .hero-h1 { line-height: 1.2; }
+}
+
+/* Smooth Image Scale */
+img {
+    transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* Button Animations */
+.hover-lift {
+    transition: transform 0.3s ease;
+}
+.hover-lift:hover {
+    transform: translateY(-3px);
+}
